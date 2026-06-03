@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="row justify-content-center mt-3">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Modificar Datos del Curso</h5>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form action="{{ url_for('update', id=curso.id) }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted">Nombre del Curso</label>
+                        <input type="text" class="form-control" name="nombre_curso" value="{{ curso.nombre_curso }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted">Instructor Asignado</label>
+                        <input type="text" class="form-control" name="instructor" value="{{ curso.instructor }}" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold text-muted">Créditos</label>
+                            <input type="number" class="form-control" name="creditos" value="{{ curso.creditos }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold text-muted">Cupo Máximo</label>
+                            <input type="number" class="form-control" name="cupo_maximo" value="{{ curso.cupo_maximo }}" required>
+                        </div>
+                    </div>
+                    <div class="text-end mt-4">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary me-2 shadow-sm">Cancelar</a>
+                        <button type="submit" class="btn btn-warning shadow-sm">Actualizar Curso</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
